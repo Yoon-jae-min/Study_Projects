@@ -1,0 +1,267 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fafafa;
+}
+
+.app {
+  max-width: 614px;
+  margin: 0 auto;
+  background-color: white;
+  min-height: 100vh;
+  border-left: 1px solid #dbdbdb;
+  border-right: 1px solid #dbdbdb;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  border-bottom: 1px solid #dbdbdb;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  height: 60px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 300;
+  color: #262626;
+  font-family: 'Billabong', cursive;
+  background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-icons {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: #262626;
+  transition: opacity 0.2s ease;
+}
+
+.icon:hover {
+  opacity: 0.7;
+}
+
+.post {
+  border-bottom: 1px solid #dbdbdb;
+  margin-bottom: 0;
+  background-color: white;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 12px;
+  position: relative;
+}
+
+.profile-image {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #dbdbdb;
+}
+
+.username {
+  font-weight: 600;
+  color: #262626;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.post-header .more-icon {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: #262626;
+}
+
+.post-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  background-color: #fafafa;
+}
+
+.post-actions {
+  padding: 8px 16px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.action-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: #262626;
+  transition: opacity 0.2s ease;
+}
+
+.action-icon:hover {
+  opacity: 0.7;
+}
+
+.action-icon.liked {
+  color: #ed4956;
+  fill: #ed4956;
+}
+
+.post-content {
+  padding: 0 16px 12px;
+}
+
+.likes {
+  font-weight: 600;
+  color: #262626;
+  font-size: 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.caption {
+  font-size: 14px;
+  color: #262626;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.caption .username {
+  font-weight: 600;
+  margin-right: 4px;
+  cursor: pointer;
+}
+
+.comments {
+  color: #8e8e8e;
+  font-size: 14px;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.timestamp {
+  color: #8e8e8e;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-top: 8px;
+  letter-spacing: 0.2px;
+}
+
+.stories {
+  display: flex;
+  padding: 16px 16px 0;
+  gap: 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid #dbdbdb;
+  margin-bottom: 0;
+  background-color: white;
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 66px;
+  cursor: pointer;
+  position: relative;
+}
+
+.story-image {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #dbdbdb;
+  padding: 2px;
+  background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  background-clip: padding-box;
+}
+
+.story-image.viewed {
+  border-color: #dbdbdb;
+}
+
+.story-image.unviewed {
+  border: 2px solid transparent;
+  background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  background-clip: padding-box;
+  padding: 2px;
+}
+
+.story-image.unviewed::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.story-username {
+  font-size: 12px;
+  color: #262626;
+  margin-top: 6px;
+  text-align: center;
+  max-width: 66px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.story-add {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 2px solid #dbdbdb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+}
+
+.story-add::before {
+  content: '+';
+  font-size: 24px;
+  color: #262626;
+  font-weight: 300;
+}
+
+/* 스크롤바 숨기기 */
+.stories::-webkit-scrollbar {
+  display: none;
+}
+
+.stories {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

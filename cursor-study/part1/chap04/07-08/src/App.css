@@ -1,0 +1,251 @@
+/* Tailwind CSS 커스텀 스타일 */
+
+@layer components {
+  /* 커스텀 애니메이션 */
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  /* 메모 카드 호버 효과 */
+  .memo-card {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  
+  .memo-card:hover {
+    @apply transform -translate-y-1 shadow-lg;
+  }
+  
+  /* 버튼 호버 효과 */
+  .btn-hover {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  
+  .btn-hover:hover {
+    @apply transform scale-105;
+  }
+  
+  /* 스크롤바 스타일링 */
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+@layer utilities {
+  /* 텍스트 선택 스타일 */
+  .text-selection {
+    @apply selection:bg-blue-500 selection:text-white;
+  }
+  
+  /* 그라데이션 배경 */
+  .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  /* 글래스 효과 */
+  .glass-effect {
+    @apply bg-white bg-opacity-80 backdrop-blur-sm;
+  }
+  
+  /* 그림자 효과 */
+  .shadow-soft {
+    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+  }
+  
+  /* 애니메이션 키프레임 */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  /* 다크 모드 지원 */
+  @media (prefers-color-scheme: dark) {
+    .dark-mode {
+      @apply bg-gray-900 text-white;
+    }
+    
+    .dark-mode-card {
+      @apply bg-gray-800 border-gray-700;
+    }
+    
+    .dark-mode-input {
+      @apply bg-gray-700 border-gray-600 text-white;
+    }
+  }
+  
+  /* 반응형 텍스트 크기 */
+  .responsive-text {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+  
+  /* 포커스 링 커스터마이징 */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  /* 트랜지션 효과 */
+  .smooth-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  /* 호버 효과 */
+  .hover-lift {
+    @apply hover:transform hover:-translate-y-1 hover:shadow-lg transition-all duration-200;
+  }
+  
+  /* 그라데이션 텍스트 */
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+  }
+  
+  /* 커스텀 그림자 */
+  .shadow-custom {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  
+  /* 배지 스타일 */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .badge-secondary {
+    @apply bg-gray-100 text-gray-800;
+  }
+  
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+}
+
+/* 전역 스타일 */
+* {
+  @apply text-selection;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply antialiased;
+}
+
+/* 폼 요소 스타일링 */
+input, textarea, select {
+  @apply focus-ring;
+}
+
+/* 버튼 기본 스타일 */
+button {
+  @apply smooth-transition;
+}
+
+/* 링크 스타일 */
+a {
+  @apply smooth-transition;
+}
+
+/* 스크롤바 스타일링 (전역) */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* 선택 텍스트 스타일 */
+::selection {
+  @apply bg-blue-500 text-white;
+}
+
+::-moz-selection {
+  @apply bg-blue-500 text-white;
+}
+
+/* 포커스 아웃라인 제거 */
+*:focus {
+  outline: none;
+}
+
+/* 로딩 애니메이션 */
+.loading {
+  @apply animate-pulse;
+}
+
+/* 에러 상태 */
+.error {
+  @apply border-red-500 bg-red-50;
+}
+
+/* 성공 상태 */
+.success {
+  @apply border-green-500 bg-green-50;
+}
+
+/* 경고 상태 */
+.warning {
+  @apply border-yellow-500 bg-yellow-50;
+}
+
+/* 정보 상태 */
+.info {
+  @apply border-blue-500 bg-blue-50;
+}
